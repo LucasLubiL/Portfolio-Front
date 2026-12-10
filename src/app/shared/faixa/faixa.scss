@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+
+.faixa {
+  overflow: hidden;
+  padding: 0.1em 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trilho {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.grupo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(3.6rem, 10vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+// Uma cópia preenchida com o degradê, a outra só com o contorno
+.cheio {
+  padding: 0 0.1em 0.08em;
+  background: linear-gradient(100deg, #f1f5f9 20%, #7dd3fc 60%, #86efac 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vazado {
+  padding: 0 0.1em 0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(148, 163, 184, 0.55);
+}
+
+// Estrela de quatro pontas entre as frases
+.estrela {
+  flex-shrink: 0;
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.35em;
+  background: linear-gradient(135deg, #38bdf8, #22c55e);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}

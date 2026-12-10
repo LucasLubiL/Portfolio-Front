@@ -1,20 +1,38 @@
-<header class="header">
+<header class="header" [class.scrolled]="scrolled || menuOpen">
   <div class="container">
-    <div class="logo">
+    <a href="#home" class="logo" (click)="closeMenu()" aria-label="Lucas Amaral, voltar ao início">
       &lt;Lucas<span>Dev</span>/&gt;
-    </div>
+    </a>
 
-    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="menuOpen">
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [class.active]="menuOpen"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+      aria-controls="menu-principal"
+    >
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <nav class="nav" [class.open]="menuOpen">
-      <a href="#" (click)="closeMenu()">Home</a>
-      <a href="#sobre" (click)="closeMenu()">Quem sou</a>
-      <a href="#projetos" (click)="closeMenu()">Projetos</a>
-      <a href="#contato" (click)="closeMenu()">Contato</a>
+    <nav id="menu-principal" class="nav" [class.open]="menuOpen" aria-label="Menu principal">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          (click)="closeMenu()"
+          [class.active]="activeSection() === link.id"
+          [attr.aria-current]="activeSection() === link.id ? 'true' : null"
+        >
+          {{ link.nome }}
+        </a>
+      }
+      <a href="#contato" class="btn btn-primario nav-cta" (click)="closeMenu()" appLuz>Fale comigo</a>
     </nav>
   </div>
 </header>
+
+<!-- Fundo escuro atrás do menu no celular -->
+<div class="menu-backdrop" [class.open]="menuOpen" (click)="closeMenu()"></div>

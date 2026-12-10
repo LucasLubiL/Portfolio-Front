@@ -1,0 +1,46 @@
+<div class="janela">
+  <div class="barra">
+    <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="titulo">{{ titulo() }}</span>
+  </div>
+
+  <div class="tela" aria-hidden="true">
+    <!-- Cópia invisível com tudo: segura a altura final e a página não pula -->
+    <div class="fantasma">
+      @for (linha of linhas(); track $index) {
+        <p class="comando"><span class="prompt">{{ prompt() }}</span> {{ linha.comando }}</p>
+        <p class="saida">{{ linha.saida }}</p>
+      }
+      <p class="comando"><span class="prompt">{{ prompt() }}</span></p>
+    </div>
+
+    <!-- Versão animada -->
+    <div class="animada">
+    @for (linha of linhas(); track $index; let i = $index) {
+      @if (i <= atual()) {
+        <p class="comando">
+          <span class="prompt">{{ prompt() }}</span>
+          {{ linha.comando.slice(0, digitado()[i]) }}@if (i === atual() && !saidas()[i]) {<span class="cursor"></span>}
+        </p>
+      }
+      @if (saidas()[i]) {
+        <p class="saida">{{ linha.saida }}</p>
+      }
+    }
+    @if (terminou()) {
+      <p class="comando">
+        <span class="prompt">{{ prompt() }}</span>
+        <span class="cursor"></span>
+      </p>
+    }
+    </div>
+  </div>
+
+  <!-- Versão completa para leitores de tela -->
+  <dl class="so-leitor">
+    @for (linha of linhas(); track $index) {
+      <dt>{{ linha.comando }}</dt>
+      <dd>{{ linha.saida }}</dd>
+    }
+  </dl>
+</div>

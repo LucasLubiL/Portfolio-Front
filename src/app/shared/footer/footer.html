@@ -1,8 +1,38 @@
 <footer class="footer">
   <div class="footer-container">
+    <div class="footer-topo">
+      <div class="footer-marca">
+        <a href="#home" class="logo">&lt;Lucas<span>Dev</span>/&gt;</a>
+        <p>Desenvolvedor Full Stack Java. Sistemas com Java, Spring Boot e Angular, do banco de dados à tela.</p>
+      </div>
+
+      <nav class="footer-coluna" aria-label="Navegação do rodapé">
+        <h2>Navegação</h2>
+        <a href="#home">Home</a>
+        <a href="#sobre">Quem sou</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="footer-coluna">
+        <h2>Redes</h2>
+        <a href="https://www.linkedin.com/in/lucas-amaral-luciano/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LucasLubil" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://instagram.com/luc_asa_" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5534988348436" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
     <div class="footer-content">
       <p>© {{ currentYear }} Lucas Amaral - Desenvolvedor Full Stack</p>
-      <a href="#home" class="back-to-top">Voltar ao topo ↑</a>
+      <a href="#home" class="back-to-top">
+        Voltar ao topo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 12 7-7 7 7" />
+          <path d="M12 19V5" />
+        </svg>
+      </a>
     </div>
   </div>
 </footer>

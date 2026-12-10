@@ -3,366 +3,405 @@
 <main class="main">
 
   <!-- HOME -->
-  <section id="home" class="home">
-    <div class="content">
-      <h1>Olá, eu sou <span class="highlight">Lucas Amaral</span></h1>
-      <p>&lt;Desenvolvedor Web Full-Stack/></p>
+  <section id="home" class="hero">
+    <div class="hero-fundo" aria-hidden="true">
+      <app-aurora [cores]="['#0c4a6e', '#38bdf8', '#22c55e', '#0ea5e9']" [altura]="0.4" [camadas]="2" [brilho]="0.8" [opacidade]="0.85" />
+    </div>
 
-      <div class="techs">
-        <span>☕ Java</span>
-        <span>🍃 Spring Boot</span>
-        <span>🗄️ SQL</span>
-        <span>🅰️ Angular</span>
-        <span>🟩 Node.js</span>
-        <span>🐋 Docker</span>
-        <span>📬 Postman</span>
-        <span>🐙 Git / GitHub</span>
+    <div class="hero-conteudo">
+      <div class="hero-texto">
+        <span class="disponivel">
+          <span class="status-dot"></span>
+          Disponível para novas oportunidades
+        </span>
+
+        <!-- Cada letra engorda ou afina conforme o mouse chega perto -->
+        <h1 class="nome" appProximidade aria-label="Lucas Amaral">
+          @for (palavra of nome; track $index; let p = $index) {
+            <span class="nome-palavra" aria-hidden="true">
+              @for (letra of palavra; track $index; let i = $index) {
+                <span class="letra" [style.--i]="p * 5 + i">{{ letra }}</span>
+              }
+            </span>
+          }
+        </h1>
+
+        <p class="cargo" appEmbaralhar="&lt;Desenvolvedor Web Full-Stack/&gt;">&lt;Desenvolvedor Web Full-Stack/&gt;</p>
+
+        <p class="resumo">
+          Desenvolvo sistemas com Java, Spring Boot e Angular, do banco de dados à tela, e integro
+          LLMs quando o projeto pede.
+        </p>
+
+        <div class="acoes">
+          <a href="#projetos" class="btn btn-primario" appLuz>
+            Ver projetos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#contato" class="btn btn-contorno" appLuz>Fale comigo</a>
+        </div>
+      </div>
+
+      <!-- Foto com anel de luz e duas órbitas (nada passa por cima do rosto) -->
+      <div class="retrato">
+        <div class="orbita orbita-1" aria-hidden="true"><span class="satelite"></span></div>
+        <div class="orbita orbita-2" aria-hidden="true"><span class="satelite"></span></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="foto">
+          <img src="assets/image/eu2.jpeg" alt="Foto de Lucas Amaral" width="899" height="1599" fetchpriority="high" />
+        </div>
       </div>
     </div>
 
-    <div class="image">
-      <img src="assets/image/eu2.jpeg" alt="Lucas Amaral">
+    <ul class="hero-fatos">
+      <li>
+        <strong>Java + Spring Boot</strong>
+        <span>APIs REST, segurança e JPA no back-end</span>
+      </li>
+      <li>
+        <strong>Angular</strong>
+        <span>Front-end com TypeScript e PrimeNG</span>
+      </li>
+      <li>
+        <strong>Pluri em produção</strong>
+        <span>Sistema acadêmico usado por docentes</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Seção Sobre -->
+  <section id="sobre" class="sobre">
+    <h2 class="titulo" appRevelar>Quem sou eu</h2>
+
+    <div class="sobre-grade">
+      <app-terminal class="sobre-terminal" [linhas]="terminal" appRevelar="0.1" />
+
+      <div class="sobre-texto">
+        <p class="sobre-lead" appRevelar="0.1">
+          Crio sistemas completos com Java e Angular, com foco em arquitetura escalável, boas
+          práticas e integrações com LLMs.
+        </p>
+        <p appRevelar="0.15">
+          São mais de 2 anos como desenvolvedor Full Stack Java, resolvendo problemas reais em
+          produção, e 1 ano de suporte a usuários de um sistema integrado, com uso prático de SQL.
+        </p>
+        <p appRevelar="0.2">
+          Hoje sou voluntário no Pluri, projeto de extensão acadêmica em que desenvolvo e mantenho o
+          sistema usado pelos docentes da instituição onde estudei.
+        </p>
+      </div>
+    </div>
+
+    <!-- Como as partes de um sistema conversam -->
+    <div class="sobre-fluxo" appRevelar>
+      <h3>Do banco de dados à tela</h3>
+      <p>Cuido de cada parte do sistema e de como elas conversam entre si.</p>
+      <app-fluxo [nos]="fluxoNos" [ligacoes]="fluxoLigacoes" />
     </div>
   </section>
 
-  <!-- Seção Sobre com seu HTML -->
-  <section id="sobre" class="about">
-    <div class="intro">
-      <h2>Quem sou eu</h2>
-      <p>
-        Sou Lucas Amaral Luciano, tenho 24 anos e sou desenvolvedor Full Stack Java, formado em Análise e Desenvolvimento de Sistemas. Tenho foco em criar soluções tecnológicas que melhoram a escalabilidade e a eficiência de sistemas, aliadas a integrações com LLMs em sites e sistemas específicos, de acordo com a necessidade de cada projeto. Possuo experiência com suporte a usuários, resolução de problemas em sistemas e uso prático de SQL. Atualmente, participo como voluntário do Pluri, um projeto de extensão acadêmica no qual atuo no desenvolvimento e na manutenção de um sistema utilizado por docentes da instituição de ensino em que estudei.
+  <!-- Seção Tecnologias -->
+  <section id="tecnologias" class="tecnologias">
+    <div class="tec-texto">
+      <h2 class="titulo" appRevelar>Tecnologias</h2>
+      <p class="subtitulo" appRevelar="0.1">
+        O que uso para construir sistemas de ponta a ponta. Escolha uma área para ver na esfera.
+      </p>
+
+      <div class="areas" appRevelar="0.15">
+        @for (area of areas; track area.id) {
+          <button
+            type="button"
+            class="area"
+            [class.ativa]="areaAtiva() === area.id"
+            [attr.aria-pressed]="areaAtiva() === area.id"
+            (click)="escolherArea(area.id)"
+          >
+            {{ area.nome }}
+            <span class="qtd">{{ contar(area.id) }}</span>
+          </button>
+        }
+      </div>
+
+      <ul class="lista-tec" aria-live="polite">
+        @for (tec of tecnologiasDaArea(); track tec.nome) {
+          <li>
+            <img [src]="tec.logo" alt="" width="20" height="20" />
+            {{ tec.nome }}
+          </li>
+        }
+      </ul>
+
+      <p class="metodos">
+        <strong>Métodos e fundamentos:</strong>
+        @for (metodo of metodos; track metodo; let ultimo = $last) {
+          {{ metodo }}{{ ultimo ? '.' : ',' }}
+        }
       </p>
     </div>
 
-    <div class="cards">
-      <div class="card">
-        <h3>🧠 Perfil Profissional</h3>
-        <p>Desenvolvedor Full Stack Java com foco em arquitetura de software escalável e boas práticas de desenvolvimento, unindo isso a integrações com LLMs para tornar sistemas mais inteligentes e eficientes.</p>
-      </div>
-      <div class="card">
-        <h3>💼 Experiência</h3>
-        <p>Mais de 2 anos de experiência em desenvolvimento Full Stack Java, contando com resolução de problemas reais em produção e 1 ano de experência com suporte a usuários de sistema integrado.</p>
-      </div>
-      <div class="card">
-        <h3>🚀 Projeto Pluri</h3>
-        <p>Atuação voluntária no Pluri, um sistema acadêmico usado por docentes para criar questões e provas personalizadas para os alunos.</p>
-      </div>
+    <div class="tec-esfera" appRevelar="0.1">
+      <app-tech-sphere [itens]="tecnologias" [destaque]="areaAtiva()" />
+      <p class="dica">Arraste para girar</p>
     </div>
-
-    <div class="linha"></div>
-
-    <h3 class="tech-title">Tecnologias e Metodologias</h3>
-    <div class="tech-grid">
-      <div class="tech-box">
-        <h4>Linguagens</h4>
-        <div class="chips">
-          <span class="chip">☕ Java</span>
-          <span class="chip">🟨 JavaScript</span>
-          <span class="chip">🔷 TypeScript</span>
-          <span class="chip">🐍 Python</span>
-          <span class="chip">🅺 Kotlin</span>
-          <span class="chip">⚙️ C</span>
-          <span class="chip">⚙️ C++</span>
-        </div>
-      </div>
-      <div class="tech-box">
-        <h4>Backend + Frameworks</h4>
-        <div class="chips">
-          <span class="chip">🍃 Spring Boot</span>
-          <span class="chip">🌐 Spring MVC</span>
-          <span class="chip">🔒 Spring Security</span>
-          <span class="chip">🗃️ Spring Data JPA</span>
-          <span class="chip">🔄 Hibernate</span>
-          <span class="chip">🔗 API REST</span>
-          <span class="chip">🟩 Node.js</span>
-          <span class="chip">⚡ Express.js</span>
-        </div>
-      </div>
-      <div class="tech-box">
-        <h4>Frontend + Frameworks</h4>
-        <div class="chips">
-          <span class="chip">🅰️ Angular</span>
-          <span class="chip">🖥️ HTML</span>
-          <span class="chip">🎨 CSS</span>
-          <span class="chip">🎨 SCSS</span>
-          <span class="chip">🧩 Bootstrap</span>
-          <span class="chip">🧱 PrimeNG</span>
-          <span class="chip">🌿 Thymeleaf</span>
-        </div>
-      </div>
-      <div class="tech-box">
-        <h4>Bancos de Dados</h4>
-        <div class="chips">
-          <span class="chip">🗄️ SQL</span>
-          <span class="chip">🐬 MySQL</span>
-          <span class="chip">🐘 PostgreSQL</span>
-          <span class="chip">🌱 MongoDB</span>
-        </div>
-      </div>
-      <div class="tech-box">
-        <h4>Outros</h4>
-        <div class="chips">
-          <span class="chip">🐙 Git</span>
-          <span class="chip">🐱 GitHub</span>
-          <span class="chip">🐋 Docker</span>
-          <span class="chip">📚 POO (Programação Orientada a Objetos)</span>
-          <span class="chip">🧩 Estrutura de Dados</span>
-          <span class="chip">🌐 Sistemas Distribuídos</span>
-          <span class="chip">🚀 Scrum</span>
-          <span class="chip">📖 Maven</span>
-          <span class="chip">📬 Postman</span>
-          <span class="chip">🧪 JUnit</span>
-          <span class="chip">♻️ Nodemon</span>
-          <span class="chip">📶 Power BI</span>
-          <span class="chip">🧠 Knime</span>
-        </div>
-      </div>
-    </div>
-    <div class="linha"></div>
   </section>
 
   <!-- Seção Projetos -->
-  <section id="projetos" class="projects">
-    <div class="projects-header">
-      <h2>Projetos</h2>
-      <p>Conheça alguns dos meus trabalhos e projetos em destaque</p>
+  <section id="projetos" class="projetos">
+    <div class="secao-topo">
+      <h2 class="titulo" appRevelar>Projetos</h2>
+      <p class="subtitulo" appRevelar="0.1">Conheça alguns dos meus trabalhos e projetos em destaque</p>
     </div>
 
-    <!-- Projeto Principal - Pluri (Em produção) -->
-    <div class="featured-project">
-      <div class="featured-badge">
-        <span class="live-badge">🚀 EM PRODUÇÃO</span>
-        <span class="status-badge">✅ Ativo</span>
+    <!-- Pluri: sistema no ar, com destaque e cor próprios -->
+    <article class="pluri" appRevelar>
+      <div class="pluri-fundo" aria-hidden="true">
+        <app-aurora [cores]="['#4f46e5', '#8b5cf6', '#14b8a6', '#6366f1']" [altura]="0.55" [camadas]="2" [brilho]="0.9" />
       </div>
-      <div class="featured-content">
-        <div class="featured-info">
-          <h3>📚 Projeto Pluri</h3>
-          <p class="featured-description">
-            Sistema acadêmico inovador desenvolvido para docentes criarem questões e provas personalizadas de forma eficiente e intuitiva.
-            O projeto está atualmente em produção e sendo utilizado por professores da instituição.
-          </p>
-          <div class="featured-details">
-            <div class="detail-item">
-              <span class="detail-icon">🎯</span>
-              <span><strong>Objetivo:</strong> Facilitar a criação e gestão de avaliações acadêmicas</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-icon">👥</span>
-              <span><strong>Público-alvo:</strong> Docentes e coordenadores acadêmicos</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-icon">⚡</span>
-              <span><strong>Diferencial:</strong> Provas personalizadas com banco de questões dinâmico</span>
-            </div>
-          </div>
-          <div class="featured-techs">
-            <span class="tech-badge">☕ Java</span>
-            <span class="tech-badge">🟨 JavaScript</span>
-            <span class="tech-badge">🔷 TypeScript</span>
-            <span class="tech-badge">🍃 Spring Boot</span>
-            <span class="tech-badge">🌐 Spring MVC</span>
-            <span class="tech-badge">🔒 Spring Security</span>
-            <span class="tech-badge">🗃️ Spring Data JPA</span>
-            <span class="tech-badge">🔄 Hibernate</span>
-            <span class="tech-badge">🔗 API REST</span>
-            <span class="tech-badge">🅰️ Angular</span>
-            <span class="tech-badge">🧱 PrimeNG</span>
-            <span class="tech-badge">🐘 PostgreSQL</span>
-            <span class="tech-badge">🧪 JUnit</span>
-            <span class="tech-badge">📬 Postman</span>
-            <span class="tech-badge">🚀 Scrum</span>
-            <span class="tech-badge">📖 Maven</span>
-            <span class="tech-badge">🐋 Docker</span>
-          </div>
-          <div class="featured-links">
-            <a href="https://pluri.iftm.edu.br/login" target="_blank" class="btn-primary">
-              <span>🔗 Ver Sistema</span>
-            </a>
-          </div>
+
+      <div class="pluri-info">
+        <div class="pluri-selos">
+          <span class="ao-vivo">
+            <span class="status-dot"></span>
+            No ar agora
+          </span>
+          <span class="pluri-uso">Usado por professores da instituição</span>
         </div>
-        <div class="featured-image">
-          <img src="assets/image/pluri-logo-removebg-removebg-preview.png" alt="Projeto Pluri" class="project-img">
-        </div>
+
+        <h3 class="pluri-titulo">{{ destaque.titulo }}</h3>
+        <p class="pluri-descricao">{{ destaque.descricao }}</p>
+
+        @if (destaque.detalhes) {
+          <dl class="pluri-detalhes">
+            @for (detalhe of destaque.detalhes; track detalhe.titulo) {
+              <div>
+                <dt>{{ detalhe.titulo }}</dt>
+                <dd>{{ detalhe.texto }}</dd>
+              </div>
+            }
+          </dl>
+        }
+
+        <ul class="pluri-tecs" aria-label="Tecnologias do Pluri">
+          @for (nome of destaque.tecnologias; track nome) {
+            <li>
+              @if (logoDe(nome); as logo) {
+                <img [src]="logo" alt="" width="16" height="16" />
+              }
+              {{ nome }}
+            </li>
+          }
+        </ul>
+
+        <a class="btn btn-pluri" [href]="destaque.link.url" target="_blank" rel="noopener" appLuz>
+          {{ destaque.link.texto }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+          </svg>
+        </a>
       </div>
+
+      <!-- Janela de navegador com a tela real do sistema -->
+      <div class="pluri-palco">
+        <a class="navegador" [href]="destaque.link.url" target="_blank" rel="noopener" appInclinar="6" aria-label="Abrir o Pluri em uma nova aba">
+          <div class="navegador-barra" aria-hidden="true">
+            <span class="bolinhas"><i></i><i></i><i></i></span>
+            <span class="endereco">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              {{ destaque.endereco }}
+            </span>
+          </div>
+          <img [src]="destaque.print" alt="Tela de login do Pluri, no ar em pluri.iftm.edu.br" width="1600" height="1000" loading="lazy" />
+        </a>
+        <img class="pluri-logo" [src]="destaque.imagem" alt="" width="473" height="527" loading="lazy" />
+      </div>
+    </article>
+
+    <!-- Projetos pessoais -->
+    <h3 class="pessoais-titulo" appRevelar>Projetos pessoais</h3>
+
+    <div class="pessoais">
+      @for (projeto of pessoais; track projeto.titulo; let i = $index) {
+        <article class="pessoal" [style.--cor]="projeto.cor" [appRevelar]="i * 0.1">
+          <div class="pessoal-midia" appLuz>
+            <img [src]="projeto.imagem" [alt]="projeto.alt" loading="lazy" />
+          </div>
+
+          <h4>{{ projeto.titulo }}</h4>
+          <p>{{ projeto.descricao }}</p>
+
+          <ul class="pessoal-tecs" aria-label="Tecnologias do projeto">
+            @for (nome of projeto.tecnologias; track nome) {
+              <li>
+                @if (logoDe(nome); as logo) {
+                  <img [src]="logo" alt="" width="14" height="14" />
+                }
+                {{ nome }}
+              </li>
+            }
+          </ul>
+
+          <a class="pessoal-link" [href]="projeto.link.url" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            {{ projeto.link.texto }}
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </article>
+      }
     </div>
-
-    <!-- Outros Projetos -->
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-image-placeholder">
-          <img src="assets/image/corte.png" alt="E-commerce API" class="card-img">
-        </div>
-        <div class="card-content">
-          <h3>📅 Agendamento Barbearia</h3>
-          <p>Plataforma de gestão para barbearia que conecta clientes, barbeiros e instituições: permite cadastro, login, agendamento, cancelamento, acompanhamento de agenda e perfis, envio de feedbacks e programa de doação de cabelo com inscrição de instituições e upload de fotos.</p>
-          <div class="project-techs">
-            <span class="card-tech">☕ Java</span>
-            <span class="card-tech">🟨 JavaScript</span>
-            <span class="card-tech">🖥️ HTML</span>
-            <span class="card-tech">🎨 CSS</span>
-            <span class="card-tech">🍃 Spring Boot</span>
-            <span class="card-tech">🌐 Spring MVC</span>
-            <span class="card-tech">🗃️ Spring Data JPA</span>
-            <span class="card-tech">🔄 Hibernate</span>
-            <span class="card-tech">🔒 Spring Security</span>
-            <span class="card-tech">🌿 Thymeleaf</span>
-            <span class="card-tech">🐘 PostgreSQL</span>
-            <span class="card-tech">📖 Maven</span>
-            <span class="card-tech">🧪 JUnit</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/LucasLubiL/System-Barber" target="_blank" class="project-link">🐱 GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-image-placeholder">
-          <img src="assets/image/gastos.png" alt="Gastos A prazo" class="card-img">
-        </div>
-        <div class="card-content">
-          <h3>📊 Gastos A Prazo</h3>
-          <p>Sistema para previsão de gastos a prazo usando modelos polinomiais. O usuário informa ano, grau e tipo de polinômio, e o sistema calcula a previsão financeira baseada em dados normalizados no Power BI e processados pelo Knime. Focado na análise de gastos da cidade de Patrocínio-MG.</p>
-          <div class="project-techs">
-            <span class="card-tech">☕ Java</span>
-            <span class="card-tech">🍃 Spring Boot</span>
-            <span class="card-tech">🖥️ HTML</span>
-            <span class="card-tech">🎨 CSS</span>
-            <span class="card-tech">🧩 Bootstrap</span>
-            <span class="card-tech">🌿 Thymeleaf</span>
-            <span class="card-tech">🧠 Knime</span>
-            <span class="card-tech">📶 Power BI</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/LucasLubiL/Value-Forecast-APrazo" target="_blank" class="project-link">🐱 GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-image-placeholder">
-          <img src="assets/image/order.png" alt="OrderBy" class="card-img">
-        </div>
-        <div class="card-content">
-          <h3>📝 Service Order Online</h3>
-          <p>Sistema de gerenciamento de ordens de serviço com autenticação e organização para uma emrpesa com serviços para Sistema e Manutenção de Computadores, separando tarefas e responsabilidades por diferentes perfis.</p>
-          <div class="project-techs">
-            <span class="card-tech">🖥️ HTML</span>
-            <span class="card-tech">🎨 CSS</span>
-            <span class="card-tech">🟨 JavaScript</span>
-            <span class="card-tech">🔷 TypeScript</span>
-            <span class="card-tech">📦Node.js</span>
-            <span class="card-tech">♻️ Nodemon</span>
-            <span class="card-tech">⚡ Expres.js</span>
-            <span class="card-tech">🐘 PostgreSQL</span>
-            <span class="card-tech">🔗 API Rest</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/LucasLubiL/System-Order-ESOF3" target="_blank" class="project-link">🐱 GitHub</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="linha"></div>
   </section>
 
   <!-- Seção Contato -->
-  <section id="contato" class="contact">
-    <div class="contact-header">
-      <h2>Entre em Contato</h2>
-      <p>Vamos conversar? Estou disponível para oportunidades e colaborações</p>
+  <section id="contato" class="contato">
+    <div class="contato-fundo" aria-hidden="true">
+      <app-aurora
+        [cores]="['#0ea5e9', '#22c55e', '#38bdf8', '#0c4a6e']"
+        [altura]="0.3"
+        [deBaixo]="true"
+        [camadas]="2"
+        [brilho]="0.85"
+      />
     </div>
 
-    <div class="contact-container">
-      <!-- Cards de contato -->
-      <div class="contact-cards">
-        <div class="contact-card">
-          <div class="contact-icon">
-            <img src="assets/image/gmail.jpg" alt="Email" class="icon-img">
-          </div>
-          <h3>Email</h3>
-          <p>tech.lucas.amaral@gmail.com</p>
-          <a href="mailto:tech.lucas.amaral@gmail.com" class="contact-btn">
-            <span>Enviar email</span>
-            <span class="btn-icon">→</span>
-          </a>
+    <!-- Faixa gigante que corre com a rolagem -->
+    <h2 class="so-leitor">Vamos conversar?</h2>
+    <app-faixa class="contato-faixa" texto="Vamos conversar?" />
+
+    <div class="contato-conteudo">
+      <div class="contato-topo">
+        <p class="contato-chamada" appRevelar>
+          Entre em contato: estou disponível para oportunidades e colaborações.
+        </p>
+
+        <div class="contato-status" appRevelar="0.1">
+          <span class="disponivel-texto">
+            <span class="status-dot"></span>
+            Disponível para freelas e novas oportunidades
+          </span>
+          <span class="resposta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            Resposta em até 24h
+          </span>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-icon">
-            <img src="assets/image/wpp.png" alt="WhatsApp" class="icon-img">
-          </div>
-          <h3>WhatsApp</h3>
-          <p>(34) 98834-8436</p>
-          <a href="https://wa.me/5534988348436" target="_blank" class="contact-btn">
-            <span>Conversar no WhatsApp</span>
-            <span class="btn-icon">→</span>
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-icon">
-            <img src="assets/image/instagram.png" alt="Instagram" class="icon-img">
-          </div>
-          <h3>Instagram</h3>
-          <p>@luc_asa_</p>
-          <a href="https://instagram.com/luc_asa_" target="_blank" class="contact-btn">
-            <span>Seguir no Instagram</span>
-            <span class="btn-icon">→</span>
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-icon">
-            <img src="assets/image/linkedin.png" alt="LinkedIn" class="icon-img">
-          </div>
-          <h3>LinkedIn</h3>
-          <p>Lucas Amaral</p>
-          <a href="https://www.linkedin.com/in/lucas-amaral-luciano/" target="_blank" class="contact-btn">
-            <span>Conectar no LinkedIn</span>
-            <span class="btn-icon">→</span>
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-icon">
-            <img src="assets/image/github.png" alt="GitHub" class="icon-img">
-          </div>
-          <h3>GitHub</h3>
-          <p>LucasLubiL</p>
-          <a href="https://github.com/LucasLubil" target="_blank" class="contact-btn">
-            <span>Ver repositórios</span>
-            <span class="btn-icon">→</span>
-          </a>
-        </div>
-
-        <div class="contact-card curriculum-card">
-          <div class="contact-icon">
-            <img src="assets/image/pdf.png" alt="Currículo" class="icon-img">
-          </div>
-          <h3>Currículo</h3>
-          <p>PDF atualizado</p>
-          <a href="assets/docs/Lucas_Amaral_Curriculo_Java_FullStack.pdf" download class="contact-btn btn-download">
-            <span>📥 Baixar PDF</span>
-            <span class="btn-icon">↓</span>
-          </a>
-        </div>
+        <a href="https://wa.me/5534988348436" target="_blank" rel="noopener" class="btn btn-primario" appRevelar="0.15" appLuz>
+          Chamar no WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
       </div>
 
-      <!-- Informações adicionais -->
-      <div class="contact-footer">
-        <div class="availability">
-          <span class="status-dot"></span>
-          <span>Disponível para freelas e novas oportunidades</span>
-        </div>
-        <div class="response-time">
-          <span>⏱️</span>
-          <span>Resposta em até 24h</span>
-        </div>
-      </div>
+      <!-- Links de contato -->
+      <ul class="contatos" appRevelar="0.1">
+        <li>
+          <a href="mailto:tech.lucas.amaral@gmail.com" class="contato-link" appLuz>
+            <span class="contato-icone">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+              </svg>
+            </span>
+            <span class="contato-texto">
+              <strong>Email</strong>
+              <span>tech.lucas.amaral&#64;gmail.com</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://wa.me/5534988348436" target="_blank" rel="noopener" class="contato-link" appLuz>
+            <span class="contato-icone">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </span>
+            <span class="contato-texto">
+              <strong>WhatsApp</strong>
+              <span>(34) 98834-8436</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.linkedin.com/in/lucas-amaral-luciano/" target="_blank" rel="noopener" class="contato-link" appLuz>
+            <span class="contato-icone">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </span>
+            <span class="contato-texto">
+              <strong>LinkedIn</strong>
+              <span>Lucas Amaral</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://github.com/LucasLubil" target="_blank" rel="noopener" class="contato-link" appLuz>
+            <span class="contato-icone">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </span>
+            <span class="contato-texto">
+              <strong>GitHub</strong>
+              <span>LucasLubiL</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://instagram.com/luc_asa_" target="_blank" rel="noopener" class="contato-link" appLuz>
+            <span class="contato-icone">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+              </svg>
+            </span>
+            <span class="contato-texto">
+              <strong>Instagram</strong>
+              <span>&#64;luc_asa_</span>
+            </span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
-
 
 </main>
 

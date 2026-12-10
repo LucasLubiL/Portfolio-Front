@@ -1,0 +1,44 @@
+<div class="palco" #palco>
+  <svg class="linhas" aria-hidden="true">
+    <defs>
+      @for (c of caminhos(); track c.id) {
+        <linearGradient [attr.id]="c.id" gradientUnits="userSpaceOnUse" [attr.x1]="c.x1" [attr.y1]="c.y1" [attr.x2]="c.x2" [attr.y2]="c.y2">
+          <stop offset="0" stop-color="#38bdf8" stop-opacity="0" />
+          <stop offset="0.5" stop-color="#38bdf8" />
+          <stop offset="1" stop-color="#22c55e" />
+        </linearGradient>
+      }
+    </defs>
+    @for (c of caminhos(); track c.id) {
+      <path class="trilho" [attr.d]="c.d" />
+      <path class="feixe" [attr.d]="c.d" pathLength="100" [attr.stroke]="'url(#' + c.id + ')'" [style.animation-delay]="c.atraso + 's'" />
+    }
+  </svg>
+
+  @for (no of nos(); track no.id) {
+    <div class="no" [class.principal]="no.principal" [attr.data-no]="no.id" [style.grid-area]="no.id">
+      <span class="no-icone">
+        @for (logo of no.logos ?? []; track logo) {
+          <img [src]="logo" alt="" width="30" height="30" />
+        }
+        @if (no.icone === 'ia') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z" />
+            <path d="M20 3v4" />
+            <path d="M22 5h-4" />
+          </svg>
+        }
+        @if (no.icone === 'usuario') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="5" />
+            <path d="M20 21a8 8 0 0 0-16 0" />
+          </svg>
+        }
+      </span>
+      <span class="no-texto">
+        <strong>{{ no.nome }}</strong>
+        <span class="detalhe">{{ no.detalhe }}</span>
+      </span>
+    </div>
+  }
+</div>

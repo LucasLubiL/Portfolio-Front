@@ -1,15 +1,271 @@
+// Fontes (hospedadas no próprio site)
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/assets/fonts/bricolage-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/assets/fonts/geist-latin.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/fonts/geist-mono-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Cores e medidas do site inteiro
+:root {
+  --fundo: #030508;
+  --fundo-2: #070b12;
+  --texto: #f1f5f9;
+  --texto-2: #9aa8bc;
+  --texto-3: #6b7a90;
+  --linha: rgba(148, 163, 184, 0.14);
+  --azul: #38bdf8;
+  --azul-claro: #7dd3fc;
+  --verde: #22c55e;
+  --verde-claro: #86efac;
+  --gradiente: linear-gradient(120deg, #38bdf8 0%, #22c55e 100%);
+  --chanfro: 12px;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fonte-titulo: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  --fonte-texto: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fonte-codigo: 'Geist Mono', ui-monospace, Consolas, monospace;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  background: linear-gradient(135deg, #0a0a0a 0%, #0f0f1a 100%);
-  color: #e2e8f0;
-  font-family: Arial, sans-serif;
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  color-scheme: dark;
+  background: var(--fundo);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: #fff;
+}
+
+// Foco visível para quem navega pelo teclado
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+}
+
+// ===================== BOTÕES (usados no site todo) =====================
+// Cantos chanfrados a 45° e uma luz que segue o mouse (diretiva appLuz)
+.btn {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border: 0;
+  font-family: var(--fonte-texto);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chanfro)) 0,
+    100% var(--chanfro),
+    100% 100%,
+    var(--chanfro) 100%,
+    0 calc(100% - var(--chanfro))
+  );
+  transition:
+    transform 0.25s var(--curva),
+    filter 0.25s ease;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform 0.3s var(--curva);
+  }
+
+  // Luz do cursor
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(140px circle at var(--x) var(--y), rgba(255, 255, 255, 0.35), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.btn-primario {
+  background: var(--gradiente);
+  color: #03131c;
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+// Contorno chanfrado (a borda é o fundo de fora; o miolo escuro fica no ::before)
+.btn-contorno {
+  background: rgba(148, 163, 184, 0.3);
+  color: var(--texto);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -2;
+    background: var(--fundo-2);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--chanfro) + 0.5px) 0,
+      100% calc(var(--chanfro) - 0.5px),
+      100% 100%,
+      calc(var(--chanfro) - 0.5px) 100%,
+      0 calc(100% - var(--chanfro) + 0.5px)
+    );
+  }
+
+  &::after {
+    background: radial-gradient(160px circle at var(--x) var(--y), rgba(56, 189, 248, 0.22), transparent 65%);
+  }
+
+  &:hover {
+    background: linear-gradient(120deg, var(--azul), var(--verde));
+  }
+}
+
+// Bolinha verde pulsando (disponível / em produção)
+.status-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--verde);
+    animation: pulsar 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes pulsar {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+// Entrada ao aparecer na tela (diretiva appRevelar)
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--curva),
+    transform 0.9s var(--curva);
+  transition-delay: var(--atraso, 0s);
+
+  &.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Respeita quem pediu menos movimento no sistema
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Texto só para leitores de tela (versão completa do que é animado)
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

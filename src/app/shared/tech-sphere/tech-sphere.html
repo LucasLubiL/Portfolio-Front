@@ -1,0 +1,15 @@
+<div class="palco" #palco aria-hidden="true">
+  <div class="brilho"></div>
+  <div class="anel"></div>
+
+  @for (item of itens(); track $index) {
+    <div
+      class="icone"
+      #icone
+      [class.apagado]="destaque() !== 'tudo' && item.area !== destaque()"
+    >
+      <img [src]="item.logo" alt="" width="56" height="56" draggable="false" />
+      <span class="nome">{{ item.nome }}</span>
+    </div>
+  }
+</div>

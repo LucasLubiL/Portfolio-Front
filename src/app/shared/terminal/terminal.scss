@@ -1,0 +1,110 @@
+:host {
+  display: block;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+// Janela de terminal com o canto cortado, como os botões do site
+.janela {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(14, 22, 36, 0.92), rgba(5, 8, 13, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.14),
+    0 40px 90px -40px rgba(56, 189, 248, 0.45);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(148, 163, 184, 0.04);
+
+  .bolinhas {
+    display: flex;
+    gap: 0.45rem;
+
+    i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff5f57;
+
+      &:nth-child(2) {
+        background: #febc2e;
+      }
+
+      &:nth-child(3) {
+        background: #28c840;
+      }
+    }
+  }
+
+  .titulo {
+    color: #6b7a90;
+    font-family: var(--fonte-codigo);
+    font-size: 0.78rem;
+  }
+}
+
+.tela {
+  display: grid;
+  padding: 1.4rem 1.4rem 1.6rem;
+  font-family: var(--fonte-codigo);
+  font-size: 0.92rem;
+  line-height: 1.65;
+
+  p + p {
+    margin-top: 0.15rem;
+  }
+}
+
+.comando {
+  color: #f1f5f9;
+
+  &:not(:first-child) {
+    margin-top: 0.9rem !important;
+  }
+}
+
+.prompt {
+  margin-right: 0.35rem;
+  color: #86efac;
+}
+
+.saida {
+  color: #7dd3fc;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: #38bdf8;
+  animation: piscar 1s steps(1) infinite;
+}
+
+.fantasma,
+.animada {
+  grid-area: 1 / 1;
+}
+
+.fantasma {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .tela {
+    padding: 1.1rem 1rem 1.3rem;
+    font-size: 0.8rem;
+  }
+}

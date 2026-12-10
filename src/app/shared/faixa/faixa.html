@@ -1,0 +1,12 @@
+<div class="faixa" aria-hidden="true">
+  <div class="trilho" #trilho>
+    @for (copia of copias; track copia) {
+      <div class="grupo" #grupo>
+        <span class="cheio">{{ texto() }}</span>
+        <span class="estrela"></span>
+        <span class="vazado">{{ texto() }}</span>
+        <span class="estrela"></span>
+      </div>
+    }
+  </div>
+</div>
