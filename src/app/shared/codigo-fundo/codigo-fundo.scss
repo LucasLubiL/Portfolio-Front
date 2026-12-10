@@ -1,0 +1,110 @@
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Caixa centralizada: nas telas muito largas os trechos não se espalham demais
+.palco {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 1560px);
+  transform: translateX(-50%);
+}
+
+.trecho {
+  --o: 0.2;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-family: var(--fonte-codigo);
+  white-space: nowrap;
+  opacity: var(--o);
+  animation: deriva var(--dur) linear var(--atraso) infinite;
+  will-change: transform, opacity;
+}
+
+// Profundidade: quanto mais longe, menor e mais apagado
+.c1 {
+  --o: 0.55;
+  font-size: 0.95rem;
+}
+
+.c2 {
+  --o: 0.38;
+  font-size: 0.85rem;
+}
+
+.c3 {
+  --o: 0.24;
+  font-size: 0.78rem;
+}
+
+// Cores de editor de código, nas cores do site
+.a {
+  color: #7dd3fc;
+}
+
+.k {
+  color: #38bdf8;
+}
+
+.s {
+  color: #86efac;
+}
+
+.t {
+  color: #5eead4;
+}
+
+.p {
+  color: #9aa8bc;
+}
+
+// Sobe devagar enquanto aparece e some
+@keyframes deriva {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  25%,
+  70% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0);
+  }
+}
+
+:host(.pausado) .trecho {
+  animation-play-state: paused;
+}
+
+// Laterais vazias só existem em telas bem largas
+.largo {
+  display: none;
+}
+
+@media (min-width: 1600px) {
+  .largo {
+    display: block;
+  }
+}
+
+// Celular: poucos trechos, em volta da foto
+@media (max-width: 860px) {
+  .trecho {
+    display: none;
+  }
+
+  .tem-celular {
+    display: block;
+    left: var(--xm);
+    top: var(--ym);
+  }
+}

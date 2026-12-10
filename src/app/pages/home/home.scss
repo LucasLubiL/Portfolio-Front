@@ -22,10 +22,10 @@ $largura: 1240px;
 
 @mixin titulo-secao {
   font-family: var(--fonte-titulo);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.6rem, 6vw, 5rem);
   line-height: 0.98;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   color: $texto;
 }
 
@@ -47,17 +47,6 @@ $largura: 1240px;
 }
 
 // Keyframes
-@keyframes letraSobe {
-  from {
-    opacity: 0;
-    transform: translateY(45%) rotate(8deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -117,6 +106,79 @@ $largura: 1240px;
 
 .titulo {
   @include titulo-secao;
+}
+
+// ===================== DIVISÓRIA ENTRE SEÇÕES =====================
+// Fio curto que some nas pontas, losango no meio e um brilho que passa de vez em quando
+.divisor {
+  position: relative;
+  overflow: hidden;
+  width: min(240px, 50%);
+  height: 12px;
+  margin-inline: auto;
+
+  // O fio
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(56, 189, 248, 0.5) 35%,
+      rgba(34, 197, 94, 0.5) 65%,
+      transparent
+    );
+  }
+
+  // O losango
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border: 1px solid $azul;
+    background: var(--fundo);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+// Depois do topo, um respiro a mais para o fio ficar no meio do vão
+.hero + .divisor {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+// O brilho: uma faixa do tamanho do fio com um ponto claro no meio, que corre da esquerda para a direita
+.divisor-pulso {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 42%, #e0f2fe 50%, transparent 58%);
+  opacity: 0;
+  animation: pulsoDivisor 7s ease-in-out infinite;
+}
+
+@keyframes pulsoDivisor {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  12% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+    transform: translateX(50%);
+  }
 }
 
 // ===================== HOME =====================
@@ -196,33 +258,22 @@ $largura: 1240px;
 .nome {
   display: flex;
   flex-direction: column;
-  margin-top: 1.6rem;
+  margin-top: 1.4rem;
   font-family: var(--fonte-titulo);
-  font-weight: 800;
-  font-size: clamp(3.6rem, 9.5vw, 8.8rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  font-size: clamp(3.6rem, 9vw, 8.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  animation: aparecer 0.8s $curva 0.15s both;
 }
 
 .nome-palavra {
   display: block;
   white-space: nowrap;
-}
-
-// Cada letra sobe na entrada; o peso e a largura mudam com o mouse (diretiva appProximidade)
-.letra {
-  display: inline-block;
-  padding-bottom: 0.06em;
-  font-variation-settings:
-    'wght' 800,
-    'wdth' 100;
-  background: linear-gradient(180deg, #ffffff 35%, #a9b8cc 115%);
+  background: linear-gradient(180deg, #ffffff 40%, #b4c3d6 110%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transition: font-variation-settings 0.25s ease-out;
-  animation: letraSobe 0.9s $curva both;
-  animation-delay: calc(0.12s + var(--i) * 0.045s);
 }
 
 .cargo {
@@ -407,7 +458,7 @@ $largura: 1240px;
 // ===================== QUEM SOU EU =====================
 .sobre {
   @include conteiner;
-  padding: clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: clamp(4rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem);
 }
 
 .sobre-grade {
@@ -457,7 +508,7 @@ $largura: 1240px;
     font-weight: 700;
     font-size: clamp(1.8rem, 3.4vw, 2.6rem);
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.005em;
     color: $texto;
   }
 
@@ -680,10 +731,10 @@ $largura: 1240px;
   margin: 1.1rem 0 1rem;
   padding-bottom: 0.06em;
   font-family: var(--fonte-titulo);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.8rem, 5.6vw, 5rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   background: linear-gradient(100deg, #ffffff 15%, #c7d2fe 45%, #a78bfa 72%, #5eead4 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -857,7 +908,7 @@ $largura: 1240px;
   font-weight: 700;
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.005em;
   color: $texto;
 }
 

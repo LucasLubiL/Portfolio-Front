@@ -6,6 +6,7 @@
   <section id="home" class="hero">
     <div class="hero-fundo" aria-hidden="true">
       <app-aurora [cores]="['#0c4a6e', '#38bdf8', '#22c55e', '#0ea5e9']" [altura]="0.4" [camadas]="2" [brilho]="0.8" [opacidade]="0.85" />
+      <app-codigo-fundo />
     </div>
 
     <div class="hero-conteudo">
@@ -15,15 +16,9 @@
           Disponível para novas oportunidades
         </span>
 
-        <!-- Cada letra engorda ou afina conforme o mouse chega perto -->
-        <h1 class="nome" appProximidade aria-label="Lucas Amaral">
-          @for (palavra of nome; track $index; let p = $index) {
-            <span class="nome-palavra" aria-hidden="true">
-              @for (letra of palavra; track $index; let i = $index) {
-                <span class="letra" [style.--i]="p * 5 + i">{{ letra }}</span>
-              }
-            </span>
-          }
+        <h1 class="nome">
+          <span class="nome-palavra">Lucas</span>
+          <span class="nome-palavra">Amaral</span>
         </h1>
 
         <p class="cargo" appEmbaralhar="&lt;Desenvolvedor Web Full-Stack/&gt;">&lt;Desenvolvedor Web Full-Stack/&gt;</p>
@@ -72,6 +67,8 @@
     </ul>
   </section>
 
+  <div class="divisor" aria-hidden="true"><span class="divisor-pulso"></span></div>
+
   <!-- Seção Sobre -->
   <section id="sobre" class="sobre">
     <h2 class="titulo" appRevelar>Quem sou eu</h2>
@@ -102,6 +99,8 @@
       <app-fluxo [nos]="fluxoNos" [ligacoes]="fluxoLigacoes" />
     </div>
   </section>
+
+  <div class="divisor" aria-hidden="true"><span class="divisor-pulso"></span></div>
 
   <!-- Seção Tecnologias -->
   <section id="tecnologias" class="tecnologias">
@@ -148,6 +147,8 @@
       <p class="dica">Arraste para girar</p>
     </div>
   </section>
+
+  <div class="divisor" aria-hidden="true"><span class="divisor-pulso"></span></div>
 
   <!-- Seção Projetos -->
   <section id="projetos" class="projetos">
@@ -262,6 +263,8 @@
       }
     </div>
   </section>
+
+  <div class="divisor" aria-hidden="true"><span class="divisor-pulso"></span></div>
 
   <!-- Seção Contato -->
   <section id="contato" class="contato">

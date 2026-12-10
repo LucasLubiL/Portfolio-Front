@@ -6,9 +6,9 @@ import { TechSphere } from '../../shared/tech-sphere/tech-sphere';
 import { Terminal } from '../../shared/terminal/terminal';
 import { Fluxo } from '../../shared/fluxo/fluxo';
 import { Faixa } from '../../shared/faixa/faixa';
+import { CodigoFundo } from '../../shared/codigo-fundo/codigo-fundo';
 import { Revelar } from '../../shared/directives/revelar';
 import { Luz } from '../../shared/directives/luz';
-import { Proximidade } from '../../shared/directives/proximidade';
 import { Embaralhar } from '../../shared/directives/embaralhar';
 import { Inclinar } from '../../shared/directives/inclinar';
 import {
@@ -33,9 +33,9 @@ import {
     Terminal,
     Fluxo,
     Faixa,
+    CodigoFundo,
     Revelar,
     Luz,
-    Proximidade,
     Embaralhar,
     Inclinar,
   ],
@@ -53,9 +53,6 @@ export class Home {
   // Pluri em destaque; o resto são projetos pessoais
   readonly destaque = PROJETOS.find((p) => p.emProducao)!;
   readonly pessoais = PROJETOS.filter((p) => !p.emProducao);
-
-  // Letras do nome, uma por uma, para o efeito de proximidade do mouse
-  readonly nome = ['Lucas', 'Amaral'].map((palavra) => palavra.split(''));
 
   // Área escolhida na seção de tecnologias
   areaAtiva = signal<Area | 'tudo'>('tudo');

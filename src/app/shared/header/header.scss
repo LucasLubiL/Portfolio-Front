@@ -180,7 +180,7 @@ $border: rgba(148, 163, 184, 0.14);
 
       a:not(.nav-cta) {
         padding: 0.9rem 0.25rem;
-        font-family: 'Bricolage Grotesque', sans-serif;
+        font-family: var(--fonte-titulo);
         font-size: 1.5rem;
         font-weight: 700;
         letter-spacing: -0.02em;
